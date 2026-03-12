@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Dot - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        #game-canvas {
+            display: block;
+            margin: 0 auto;
+            background: #101010;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #restart-btn {
+            display: none;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 450px; margin: 2rem auto; text-align: center; padding: 1.5rem;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">Flappy Dot</h2>
+            <p style="margin-bottom: 1.5rem; color: #b0b0b0;">Click or Press [Space] to make the dot jump. Avoid the glowing pipes!</p>
+            
+            <canvas id="game-canvas" width="400" height="600"></canvas>
+            
+            <button id="restart-btn" class="glow-btn">Play Again</button>
+        </div>
+    </main>
+
+    <script src="app-flappy.js"></script>
+</body>
+</html>

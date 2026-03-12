@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Tester - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="project.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">Reaction Tier Tester</h2>
+            <p style="margin-bottom: 2rem; color: #b0b0b0;">Click the box below to start. When it turns green, click as fast as humanly possible.</p>
+
+            <div id="test-box" style="width: 100%; height: 250px; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.1s, border-color 0.1s, box-shadow 0.1s; margin-bottom: 2rem;">
+                <span id="instruction" style="font-size: 1.5rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 2px;">Click to Start</span>
+            </div>
+
+            <div id="result-display" style="display: none;">
+                <div style="font-size: 1.2rem; color: #b0b0b0; margin-bottom: 0.5rem;">Reaction Time: <span id="time-value" style="color: #fff; font-weight: 700;"></span></div>
+                <div style="font-size: 1.2rem; color: #b0b0b0;">Assigned Rank:</div>
+                <div id="rank-value" style="font-size: 2.5rem; font-weight: 700; text-transform: uppercase; margin-top: 0.5rem;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app-reaction.js"></script>
+</body>
+</html>

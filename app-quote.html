@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom API - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">Wisdom API</h2>
+            <p style="margin-bottom: 2rem; color: #b0b0b0;">Pulling random philosophical quotes dynamically from a public REST API.</p>
+
+            <div id="loading-message" style="display: none; color: rgb(61, 106, 255); font-weight: 600; margin-bottom: 1rem; animation: pulse 1.5s infinite;">Consulting the sages...</div>
+            
+            <div id="quote-container" style="min-height: 150px; display: flex; flex-direction: column; justify-content: center; background: rgba(0,0,0,0.3); padding: 2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2rem;"></div>
+            
+            <button id="generate-btn" class="glow-btn" style="width: 100%;">Generate Quote</button>
+        </div>
+    </main>
+
+    <script src="app-quote.js"></script>
+</body>
+</html>

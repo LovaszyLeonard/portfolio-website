@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffeine Calculator - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">Caffeine Crash Calculator</h2>
+            <p style="margin-bottom: 2rem; color: #b0b0b0;">Find out exactly how much caffeine is left in your system and when you will finally be able to sleep.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; text-align: left;">
+                
+                <div>
+                    <label style="color: rgb(61, 106, 255); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Select Drink</label>
+                    <select id="drink-select" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">-- Choose Beverage --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="color: #00e676; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Time Consumed</label>
+                    <input type="time" id="time-input" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer; color-scheme: dark;">
+                </div>
+
+                <button id="calc-btn" class="glow-btn" style="margin-top: 1rem; width: 100%;">Calculate Crash</button>
+            </div>
+
+            <div id="result-display" style="margin-top: 2.5rem; font-size: 1.2rem; color: #fff; display: none; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="color: #b0b0b0; font-size: 1rem; margin-bottom: 0.5rem;">Currently in your system:</div>
+                <div id="mg-value" style="font-size: 3rem; font-weight: 700; color: #ff3d3d; text-shadow: 0 0 20px rgba(255, 61, 61, 0.4);"></div>
+                
+                <div style="color: #b0b0b0; font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Clear to sleep (drops below 10mg) at:</div>
+                <div id="sleep-value" style="font-size: 2rem; font-weight: 700; color: #00e676; text-shadow: 0 0 15px rgba(0, 230, 118, 0.4);"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app-caffeine.js"></script>
+</body>
+</html>

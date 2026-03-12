@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Estimator - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="project.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">CS2 FPS Estimator</h2>
+            <p style="margin-bottom: 2rem; color: #b0b0b0;">Select your hardware to estimate your average frames per second on competitive settings.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; text-align: left;">
+                
+                <div>
+                    <div>
+                    <label style="color: rgb(61, 106, 255); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Select CPU</label>
+                    <select id="cpu-select" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">-- Choose CPU --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="color: #00e676; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Select GPU</label>
+                    <select id="gpu-select" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">-- Choose GPU --</option>
+                    </select>
+                </div>
+                </div>
+
+                <button id="calc-btn" class="glow-btn" style="margin-top: 1rem; width: 100%;">Calculate FPS</button>
+            </div>
+
+            <div id="result-display" style="margin-top: 2.5rem; font-size: 1.2rem; color: #fff; display: none;">
+                Estimated Performance:<br>
+                <span id="fps-value" style="font-size: 4rem; font-weight: 700; display: block; margin-top: 0.5rem; text-shadow: 0 0 20px rgba(255,255,255,0.2);"></span>
+            </div>
+        </div>
+    </main>
+
+    <script src="app-cs2.js"></script>
+</body>
+</html>

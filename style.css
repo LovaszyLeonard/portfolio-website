@@ -1,0 +1,716 @@
+/* General Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+/* Sticky Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e1e1e;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #333;
+    z-index: 999;
+}
+
+/* --- LOGO GLOW EFFECT --- */
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #a0a0a0; /* Matches the resting color of your nav buttons */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: 0.5s ease; /* Smooth fade in/out */
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo:hover {
+  color: #ffffff;
+  /* The first two shadows are the white inner core.
+    The last three shadows are the blue outer aura, matching your buttons perfectly!
+  */
+  text-shadow: 
+    0 0 5px #ffffff, 
+    0 0 10px #ffffff, 
+    0 0 20px rgb(61, 106, 255),
+    0 0 50px rgb(61, 106, 255), 
+    0 0 100px rgb(61, 106, 255);
+}
+
+.nav-links {
+  list-style: none; /* This removes the weird bullet points */
+  display: flex;    /* This places the buttons side-by-side horizontally */
+  gap: 1rem;        /* This adds a nice gap between your buttons */
+  align-items: center; /* Makes sure they are vertically centered */
+  margin: 0; 
+  padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-block; /* Required for links to respect padding/borders */
+  padding: 10px 20px;
+  border-radius: 7px;
+  border: 1px solid rgb(61, 106, 255);
+  font-size: 14px;
+  text-decoration: none; /* Keeps the underline away */
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 2px;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: all 0.2s ease-in;
+  -moz-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  background: rgb(61, 106, 255);
+  box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+.nav-links a:hover::before, .nav-links a.active::before {
+  -webkit-animation: sh02 0.5s 0s linear;
+  -moz-animation: sh02 0.5s 0s linear;
+  animation: sh02 0.5s 0s linear;
+}
+
+.nav-links a::before {
+  content: '';
+  display: block;
+  width: 0px;
+  height: 86%;
+  position: absolute;
+  top: 7%;
+  left: 0%;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 50px 30px #fff;
+  -webkit-transform: skewX(-20deg);
+  -moz-transform: skewX(-20deg);
+  -ms-transform: skewX(-20deg);
+  -o-transform: skewX(-20deg);
+  transform: skewX(-20deg);
+}
+
+@keyframes sh02 {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+
+.nav-links a:active {
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: box-shadow 0.2s ease-in;
+  -moz-transition: box-shadow 0.2s ease-in;
+  transition: box-shadow 0.2s ease-in;
+}
+
+
+
+/* Main Content Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.hero {
+    text-align: center;
+    margin: 4rem 0;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.about-section {
+    background-color: #1e1e1e;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+
+.animated-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* This stays 1 to blur the rain properly */
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #0000 0,
+    #0000 2px,
+    hsl(0 0 4%) 2px
+  );
+  background-size: 8px 8px;
+  --f: blur(1em) brightness(6);
+  animation: hii 10s linear infinite;
+}
+
+@keyframes hii {
+  0% {
+    backdrop-filter: var(--f) hue-rotate(0deg);
+  }
+  to {
+    backdrop-filter: var(--f) hue-rotate(360deg);
+  }
+}
+
+.animated-background {
+  position: fixed; /* Locks it to the screen */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Covers full width */
+  height: 100vh; /* Covers full height */
+  z-index: -1; /* Pushes it BEHIND everything else */
+  
+  --c: #09f;
+  background-color: #000;
+  background-image: radial-gradient(4px 100px at 0px 235px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 117.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 252px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 252px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 150px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 75px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 253px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 253px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 204px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 204px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 102px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 134px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 134px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 67px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 179px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 179px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 89.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 299px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 299px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 149.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 215px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 215px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 107.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 281px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 281px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 140.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 158px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 158px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 79px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 210px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 210px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 105px, var(--c) 100%, #0000 150%);
+  background-size:
+    300px 235px,
+    300px 235px,
+    300px 235px,
+    300px 252px,
+    300px 252px,
+    300px 252px,
+    300px 150px,
+    300px 150px,
+    300px 150px,
+    300px 253px,
+    300px 253px,
+    300px 253px,
+    300px 204px,
+    300px 204px,
+    300px 204px,
+    300px 134px,
+    300px 134px,
+    300px 134px,
+    300px 179px,
+    300px 179px,
+    300px 179px,
+    300px 299px,
+    300px 299px,
+    300px 299px,
+    300px 215px,
+    300px 215px,
+    300px 215px,
+    300px 281px,
+    300px 281px,
+    300px 281px,
+    300px 158px,
+    300px 158px,
+    300px 158px,
+    300px 210px,
+    300px 210px,
+    300px 210px;
+  animation: hi 150s linear infinite;
+}
+
+@keyframes hi {
+  0% {
+    background-position:
+      0px 220px,
+      3px 220px,
+      151.5px 337.5px,
+      25px 24px,
+      28px 24px,
+      176.5px 150px,
+      50px 16px,
+      53px 16px,
+      201.5px 91px,
+      75px 224px,
+      78px 224px,
+      226.5px 350.5px,
+      100px 19px,
+      103px 19px,
+      251.5px 121px,
+      125px 120px,
+      128px 120px,
+      276.5px 187px,
+      150px 31px,
+      153px 31px,
+      301.5px 120.5px,
+      175px 235px,
+      178px 235px,
+      326.5px 384.5px,
+      200px 121px,
+      203px 121px,
+      351.5px 228.5px,
+      225px 224px,
+      228px 224px,
+      376.5px 364.5px,
+      250px 26px,
+      253px 26px,
+      401.5px 105px,
+      275px 75px,
+      278px 75px,
+      426.5px 180px;
+  }
+
+  to {
+    background-position:
+      0px 6800px,
+      3px 6800px,
+      151.5px 6917.5px,
+      25px 13632px,
+      28px 13632px,
+      176.5px 13758px,
+      50px 5416px,
+      53px 5416px,
+      201.5px 5491px,
+      75px 17175px,
+      78px 17175px,
+      226.5px 17301.5px,
+      100px 5119px,
+      103px 5119px,
+      251.5px 5221px,
+      125px 8428px,
+      128px 8428px,
+      276.5px 8495px,
+      150px 9876px,
+      153px 9876px,
+      301.5px 9965.5px,
+      175px 13391px,
+      178px 13391px,
+      326.5px 13540.5px,
+      200px 14741px,
+      203px 14741px,
+      351.5px 14848.5px,
+      225px 18770px,
+      228px 18770px,
+      376.5px 18910.5px,
+      250px 5082px,
+      253px 5082px,
+      401.5px 5161px,
+      275px 6375px,
+      278px 6375px,
+      426.5px 6480px;
+  }
+}
+
+
+/* --- QUOTE GENERATOR STYLES --- */
+.quote-section {
+    margin-top: 2rem;
+    text-align: center; /* Centers the text and button */
+}
+
+.quote-container {
+    margin: 2rem auto;
+    max-width: 600px;
+}
+
+.quote-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: 0.3s ease;
+}
+
+.quote-text {
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.quote-author {
+    font-size: 1.2rem;
+    color: rgb(61, 106, 255); /* Matches your glowing theme */
+    font-weight: 600;
+}
+
+/* --- THE UIVERSE GLOW BUTTON --- */
+.glow-btn {
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 7px;
+  border: 1px solid rgb(61, 106, 255);
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 2px;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: all 0.2s ease-in;
+  -moz-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.glow-btn:hover {
+  background: rgb(61, 106, 255);
+  box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+.glow-btn:hover::before {
+  -webkit-animation: sh02 0.5s 0s linear;
+  -moz-animation: sh02 0.5s 0s linear;
+  animation: sh02 0.5s 0s linear;
+}
+
+.glow-btn::before {
+  content: '';
+  display: block;
+  width: 0px;
+  height: 86%;
+  position: absolute;
+  top: 7%;
+  left: 0%;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 50px 30px #fff;
+  -webkit-transform: skewX(-20deg);
+  -moz-transform: skewX(-20deg);
+  -ms-transform: skewX(-20deg);
+  -o-transform: skewX(-20deg);
+  transform: skewX(-20deg);
+}
+
+.glow-btn:active {
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: box-shadow 0.2s ease-in;
+  -moz-transition: box-shadow 0.2s ease-in;
+  transition: box-shadow 0.2s ease-in;
+}
+
+
+
+/* --- STYLISH BENTO BOX LAYOUT --- */
+
+/* The Grid Container */
+.bento-grid {
+    display: grid;
+    /* Creates 3 columns */
+    grid-template-columns: repeat(3, 1fr);
+    /* Creates distinct rows */
+    grid-auto-rows: minmax(150px, auto);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Base styling for all glass cards */
+.bento-card {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(10px); /* The Glassmorphism effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the content vertically */
+    height: 100%; /* Forces the box to stretch fully */
+}
+
+/* Hover effect for the cards */
+.bento-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(61, 106, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(61, 106, 255, 0.15);
+}
+
+/* Make specific cards take up more space in the grid */
+.intro-card {
+    grid-column: span 3; /* Spans all the way across the top */
+    text-align: center;
+    background: linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.8) 100%);
+}
+
+.bio-card {
+    grid-column: span 2; /* Takes up 2 of the 3 columns */
+    grid-row: span 2;
+}
+
+.skills-card {
+    grid-column: span 1; /* Takes up 1 column */
+}
+
+.focus-card {
+    grid-column: span 1;
+}
+
+/* Typography & Colors inside the cards */
+.bento-card h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-top: 1rem;
+}
+
+.bento-card h2 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* --- REFINED TEXT --- */
+.bento-card p {
+    color: #ffffff; /* Changed to pure white */
+    line-height: 1.8; /* Keeps the lines nicely spaced */
+    font-size: 1.05rem; /* Bumps up the size just a touch */
+    font-weight: 300; /* Makes the font slightly thinner for a premium aesthetic */
+}
+
+.highlight {
+    color: rgb(61, 106, 255);
+    text-shadow: 0 0 10px rgba(61, 106, 255, 0.5);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #00e676 !important;
+    letter-spacing: 1px;
+}
+
+/* Avatar styling */
+.glow-avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgb(61, 106, 255), #00e676);
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(61, 106, 255, 0.4);
+}
+
+/* Skill Tags Styling */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.skill-tag {
+    background: rgba(61, 106, 255, 0.1);
+    border: 1px solid rgb(61, 106, 255);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.skill-tag:hover {
+    background: rgb(61, 106, 255);
+    box-shadow: 0 0 10px rgb(61, 106, 255);
+}
+
+/* Mobile Responsiveness: Stacks everything on small screens */
+@media (max-width: 768px) {
+    .bento-grid {
+        grid-template-columns: 1fr; /* Changes to a single column on phones */
+    }
+    .intro-card, .bio-card, .skills-card, .focus-card {
+        grid-column: span 1;
+        grid-row: auto;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Media Queries)
+   ========================================= */
+
+/* These rules ONLY apply when the screen is 768px wide or smaller (Tablets/Phones) */
+@media (max-width: 768px) {
+    
+    /* 1. Fix the Navigation Bar */
+    .navbar {
+        flex-direction: column; /* Stacks the Logo and the Buttons vertically */
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap; /* Allows buttons to drop to the next line instead of squishing */
+        justify-content: center; /* Centers the buttons */
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .nav-links a {
+        padding: 8px 12px; /* Shrinks the button padding slightly */
+        font-size: 12px; /* Shrinks the text slightly */
+    }
+
+    /* 2. Fix the Main Container Margin */
+    .container {
+        padding: 1rem; /* Reduces the huge empty space on the sides of mobile screens */
+    }
+
+    /* 3. Adjust Giant Typography */
+    .bento-card h1 {
+        font-size: 1.8rem; /* Prevents huge text from breaking awkwardly */
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    /* 4. Center text on the Quote Generator / Other pages */
+    .quote-section, .cs2-market-section {
+        padding: 0 1rem;
+    }
+}
+
+/* For extremely small phones (like iPhone SE) */
+@media (max-width: 400px) {
+    .nav-links {
+        flex-direction: column; /* Stacks every single button vertically */
+        width: 100%;
+    }
+    
+    .nav-links a {
+        width: 100%; /* Makes buttons stretch across the whole screen */
+        text-align: center;
+    }
+}
+
+/* --- REFINED SOCIAL LINKS --- */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem; /* INCREASED from 1.5rem to spread the buttons further apart */
+    flex-wrap: wrap; 
+    margin-top: 1.5rem; /* Adds more space between the title and the buttons */
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 12px 30px; /* INCREASED padding to make the buttons longer and more elegant */
+    border-radius: 8px;
+    color: #ffffff; /* Made the resting button text white as well */
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1.5px; /* Spaced out the letters inside the buttons slightly */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Made the resting border slightly more visible */
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+
+
+/* --- PROJECTS HUB GRID --- */
+
+.projects-grid {
+    display: grid;
+    /* This magic line makes the grid totally responsive automatically! */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.project-card {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes the button to the bottom */
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(61, 106, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(61, 106, 255, 0.15);
+}
+
+.project-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    color: #ffffff;
+    font-weight: 300;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem; /* Creates space above the button */
+}
+
+/* Fixes the anchor tag to look exactly like the button we made earlier */
+.project-card .glow-btn {
+    text-align: center;
+    display: inline-block; /* Required for links acting as buttons */
+}

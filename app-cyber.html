@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Risk Scanner - My Personal Site</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="animated-background"></div>
+
+    <nav class="navbar">
+        <div class="logo">~/home</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">CS2 Guides</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="bento-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+            <h2 style="color: #fff; border-bottom: none; margin-bottom: 0.5rem;">Cyber Risk Scanner</h2>
+            <p style="margin-bottom: 2rem; color: #b0b0b0;">Evaluate your daily digital habits to calculate your statistical risk of a data breach.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; text-align: left;">
+                
+                <div>
+                    <label style="color: rgb(61, 106, 255); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">1. Password Habits</label>
+                    <select id="q1" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">I use a password manager (unique for every site)</option>
+                        <option value="15">I have a few different passwords I rotate</option>
+                        <option value="40">I use the same password for almost everything</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="color: #00e676; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">2. Two-Factor Authentication (2FA)</label>
+                    <select id="q2" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">Enabled everywhere possible (Authenticator App)</option>
+                        <option value="10">Enabled on important stuff (Email/Bank only)</option>
+                        <option value="30">Rarely used or disabled</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="color: #f1c40f; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">3. Software Updates</label>
+                    <select id="q3" style="width: 100%; padding: 12px; margin-top: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <option value="0">Automatic updates are turned on</option>
+                        <option value="10">I update when it forces me to</option>
+                        <option value="20">I ignore update notifications entirely</option>
+                    </select>
+                </div>
+
+                <button id="calc-btn" class="glow-btn" style="margin-top: 1rem; width: 100%;">Run Security Scan</button>
+            </div>
+
+            <div id="result-display" style="margin-top: 2.5rem; font-size: 1.2rem; color: #fff; display: none; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="color: #b0b0b0; font-size: 1rem; margin-bottom: 0.5rem;">Estimated Compromise Probability:</div>
+                <div id="risk-value" style="font-size: 4rem; font-weight: 700; color: #00e676; text-shadow: 0 0 20px rgba(0, 230, 118, 0.4);"></div>
+                
+                <div id="threat-level" style="margin-top: 1rem; font-size: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app-cyber.js"></script>
+</body>
+</html>
