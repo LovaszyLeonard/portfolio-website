@@ -1,4 +1,3 @@
-/* General Setup */
 * {
     margin: 0;
     padding: 0;
@@ -7,12 +6,10 @@
 }
 
 body {
-
     color: #e0e0e0;
     line-height: 1.6;
 }
 
-/* Sticky Navigation Bar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -25,23 +22,19 @@ body {
     z-index: 999;
 }
 
-/* --- LOGO GLOW EFFECT --- */
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #a0a0a0; /* Matches the resting color of your nav buttons */
+  color: #a0a0a0;
   text-transform: uppercase;
   letter-spacing: 2px;
-  transition: 0.5s ease; /* Smooth fade in/out */
+  transition: 0.5s ease;
   cursor: pointer;
   user-select: none;
 }
 
 .logo:hover {
   color: #ffffff;
-  /* The first two shadows are the white inner core.
-    The last three shadows are the blue outer aura, matching your buttons perfectly!
-  */
   text-shadow: 
     0 0 5px #ffffff, 
     0 0 10px #ffffff, 
@@ -51,22 +44,22 @@ body {
 }
 
 .nav-links {
-  list-style: none; /* This removes the weird bullet points */
-  display: flex;    /* This places the buttons side-by-side horizontally */
-  gap: 1rem;        /* This adds a nice gap between your buttons */
-  align-items: center; /* Makes sure they are vertically centered */
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
   margin: 0; 
   padding: 0;
 }
 
 .nav-links a {
   position: relative;
-  display: inline-block; /* Required for links to respect padding/borders */
+  display: inline-block;
   padding: 10px 20px;
   border-radius: 7px;
   border: 1px solid rgb(61, 106, 255);
   font-size: 14px;
-  text-decoration: none; /* Keeps the underline away */
+  text-decoration: none;
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 2px;
@@ -132,9 +125,6 @@ body {
   transition: box-shadow 0.2s ease-in;
 }
 
-
-
-/* Main Content Container */
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -159,12 +149,11 @@ body {
     border: 1px solid #333;
 }
 
-
 .animated-background::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1; /* This stays 1 to blur the rain properly */
+  z-index: 1;
   background-image: radial-gradient(
     circle at 50% 50%,
     #0000 0,
@@ -186,12 +175,12 @@ body {
 }
 
 .animated-background {
-  position: fixed; /* Locks it to the screen */
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100vw; /* Covers full width */
-  height: 100vh; /* Covers full height */
-  z-index: -1; /* Pushes it BEHIND everything else */
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
   
   --c: #09f;
   background-color: #000;
@@ -353,11 +342,9 @@ body {
   }
 }
 
-
-/* --- QUOTE GENERATOR STYLES --- */
 .quote-section {
     margin-top: 2rem;
-    text-align: center; /* Centers the text and button */
+    text-align: center;
 }
 
 .quote-container {
@@ -383,11 +370,10 @@ body {
 
 .quote-author {
     font-size: 1.2rem;
-    color: rgb(61, 106, 255); /* Matches your glowing theme */
+    color: rgb(61, 106, 255);
     font-weight: 600;
 }
 
-/* --- THE UIVERSE GLOW BUTTON --- */
 .glow-btn {
   position: relative;
   padding: 10px 20px;
@@ -447,25 +433,17 @@ body {
   transition: box-shadow 0.2s ease-in;
 }
 
-
-
-/* --- STYLISH BENTO BOX LAYOUT --- */
-
-/* The Grid Container */
 .bento-grid {
     display: grid;
-    /* Creates 3 columns */
     grid-template-columns: repeat(3, 1fr);
-    /* Creates distinct rows */
     grid-auto-rows: minmax(150px, auto);
     gap: 1.5rem;
     margin-top: 2rem;
 }
 
-/* Base styling for all glass cards */
 .bento-card {
     background: rgba(20, 20, 20, 0.6);
-    backdrop-filter: blur(10px); /* The Glassmorphism effect */
+    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 2rem;
@@ -473,38 +451,35 @@ body {
 
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Centers the content vertically */
-    height: 100%; /* Forces the box to stretch fully */
+    justify-content: center;
+    height: 100%;
 }
 
-/* Hover effect for the cards */
 .bento-card:hover {
     transform: translateY(-5px);
     border-color: rgba(61, 106, 255, 0.5);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(61, 106, 255, 0.15);
 }
 
-/* Make specific cards take up more space in the grid */
 .intro-card {
-    grid-column: span 3; /* Spans all the way across the top */
+    grid-column: span 3;
     text-align: center;
     background: linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.8) 100%);
 }
 
 .bio-card {
-    grid-column: span 2; /* Takes up 2 of the 3 columns */
+    grid-column: span 2;
     grid-row: span 2;
 }
 
 .skills-card {
-    grid-column: span 1; /* Takes up 1 column */
+    grid-column: span 1;
 }
 
 .focus-card {
     grid-column: span 1;
 }
 
-/* Typography & Colors inside the cards */
 .bento-card h1 {
     font-size: 2.5rem;
     color: #fff;
@@ -519,12 +494,11 @@ body {
     padding-bottom: 0.5rem;
 }
 
-/* --- REFINED TEXT --- */
 .bento-card p {
-    color: #ffffff; /* Changed to pure white */
-    line-height: 1.8; /* Keeps the lines nicely spaced */
-    font-size: 1.05rem; /* Bumps up the size just a touch */
-    font-weight: 300; /* Makes the font slightly thinner for a premium aesthetic */
+    color: #ffffff;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    font-weight: 300;
 }
 
 .highlight {
@@ -538,7 +512,6 @@ body {
     letter-spacing: 1px;
 }
 
-/* Avatar styling */
 .glow-avatar {
     width: 100px;
     height: 100px;
@@ -548,7 +521,6 @@ body {
     box-shadow: 0 0 20px rgba(61, 106, 255, 0.4);
 }
 
-/* Skill Tags Styling */
 .skill-tags {
     display: flex;
     flex-wrap: wrap;
@@ -571,10 +543,56 @@ body {
     box-shadow: 0 0 10px rgb(61, 106, 255);
 }
 
-/* Mobile Responsiveness: Stacks everything on small screens */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.cert-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #b0b0b0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.cert-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.cert-item span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cert-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(61, 106, 255, 0.5);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 500px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
     .bento-grid {
-        grid-template-columns: 1fr; /* Changes to a single column on phones */
+        grid-template-columns: 1fr;
     }
     .intro-card, .bio-card, .skills-card, .focus-card {
         grid-column: span 1;
@@ -582,95 +600,78 @@ body {
     }
 }
 
-
-/* =========================================
-   MOBILE RESPONSIVENESS (Media Queries)
-   ========================================= */
-
-/* These rules ONLY apply when the screen is 768px wide or smaller (Tablets/Phones) */
 @media (max-width: 768px) {
     
-    /* 1. Fix the Navigation Bar */
     .navbar {
-        flex-direction: column; /* Stacks the Logo and the Buttons vertically */
+        flex-direction: column;
         padding: 1rem;
         text-align: center;
     }
 
     .nav-links {
-        flex-wrap: wrap; /* Allows buttons to drop to the next line instead of squishing */
-        justify-content: center; /* Centers the buttons */
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 10px;
         margin-top: 1rem;
     }
 
     .nav-links a {
-        padding: 8px 12px; /* Shrinks the button padding slightly */
-        font-size: 12px; /* Shrinks the text slightly */
+        padding: 8px 12px;
+        font-size: 12px;
     }
 
-    /* 2. Fix the Main Container Margin */
     .container {
-        padding: 1rem; /* Reduces the huge empty space on the sides of mobile screens */
+        padding: 1rem;
     }
 
-    /* 3. Adjust Giant Typography */
     .bento-card h1 {
-        font-size: 1.8rem; /* Prevents huge text from breaking awkwardly */
+        font-size: 1.8rem;
     }
     
     .logo {
         font-size: 1.2rem;
     }
 
-    /* 4. Center text on the Quote Generator / Other pages */
     .quote-section, .cs2-market-section {
         padding: 0 1rem;
     }
 }
 
-/* For extremely small phones (like iPhone SE) */
 @media (max-width: 400px) {
     .nav-links {
-        flex-direction: column; /* Stacks every single button vertically */
+        flex-direction: column;
         width: 100%;
     }
     
     .nav-links a {
-        width: 100%; /* Makes buttons stretch across the whole screen */
+        width: 100%;
         text-align: center;
     }
 }
 
-/* --- REFINED SOCIAL LINKS --- */
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 2.5rem; /* INCREASED from 1.5rem to spread the buttons further apart */
+    gap: 2.5rem;
     flex-wrap: wrap; 
-    margin-top: 1.5rem; /* Adds more space between the title and the buttons */
+    margin-top: 1.5rem;
 }
 
 .social-btn {
     display: inline-block;
-    padding: 12px 30px; /* INCREASED padding to make the buttons longer and more elegant */
+    padding: 12px 30px;
     border-radius: 8px;
-    color: #ffffff; /* Made the resting button text white as well */
+    color: #ffffff;
     text-decoration: none;
     font-weight: 600;
-    letter-spacing: 1.5px; /* Spaced out the letters inside the buttons slightly */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Made the resting border slightly more visible */
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.05);
     transition: all 0.3s ease;
 }
 
-
-
-/* --- PROJECTS HUB GRID --- */
-
 .projects-grid {
     display: grid;
-    /* This magic line makes the grid totally responsive automatically! */
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
     margin-top: 3rem;
@@ -685,7 +686,7 @@ body {
     text-align: center;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Pushes the button to the bottom */
+    justify-content: space-between;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -706,11 +707,10 @@ body {
     font-weight: 300;
     font-size: 0.95rem;
     line-height: 1.6;
-    margin-bottom: 2rem; /* Creates space above the button */
+    margin-bottom: 2rem;
 }
 
-/* Fixes the anchor tag to look exactly like the button we made earlier */
 .project-card .glow-btn {
     text-align: center;
-    display: inline-block; /* Required for links acting as buttons */
+    display: inline-block;
 }
